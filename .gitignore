@@ -1,0 +1,36 @@
+# Python bytecode & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+build/
+dist/
+
+# Virtual environments & test caches
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# SQLite temporary files
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.~lock.*
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Local benchmark output and unpublished evaluation material
+/pilot_out/
+eval_privado/
+holdout_variants.json

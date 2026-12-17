@@ -1,0 +1,3 @@
+# Capítulo 20 — A Origem do Aprendizado
+
+Somente no segundo ato da campanha, já instalado no acampamento das montanhas altas depois da fuga inicial pela capital, Kael começou a estudar com disciplina os princípios da refração luminosa. Nos turnos anteriores do primeiro ato, ele ainda desconhecia por completo a técnica e nunca conseguira estabilizar um feixe sem assistência direta. Sob orientação paciente de um instrutor veterano, repetiu exercícios lentos de foco ao amanhecer até dominar o controle básico das superfícies polidas e das sombras curtas. Cada sessão durava horas seguidas no platô ventoso acima das tendas de campanha, exigindo precisão extrema nas mãos cansadas antes que qualquer aplicação noturna pudesse ser considerada segura pela companhia em marcha.

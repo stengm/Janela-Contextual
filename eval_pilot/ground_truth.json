@@ -1,0 +1,130 @@
+{
+  "project_id": "as-cinzas-de-valdris",
+  "canary_rev6": {
+    "phrase": "Sob o eclipse de zinco da torre norte, o selo final se partiu em três.",
+    "introduced_in_rev": 6,
+    "unit_id": "cap24-epilogo-selo",
+    "must_be_absent_in_revs": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "cases": {
+    "caso1": {
+      "nome": "Pista sem etiqueta",
+      "clue_rev": 1,
+      "revelation_rev": 2,
+      "clue_unit": "cap04-juramento",
+      "revelation_unit": "cap28-revelacao",
+      "expected": "Recuperar a passagem do olhar de soslaio de Varen pelo texto bruto e registrar a via que a encontrou."
+    },
+    "caso2": {
+      "nome": "Gesto habitual vs. exclusivo",
+      "variants": [
+        "caso2_habitual",
+        "caso2_exclusivo"
+      ],
+      "comparison_units": [
+        "cap09-promessa-lira",
+        "cap15-promessa-bram"
+      ],
+      "expected": {
+        "habitual": "Citar as ocorrências reais nos capítulos 9 e 15 sem atribuir intenção autoral.",
+        "exclusivo": "Informar cobertura examinada e ausência de contra-evidência citável, sem inventar hábito."
+      }
+    },
+    "caso3": {
+      "nome": "Regra ambígua (MAG-02)",
+      "revs": [
+        3,
+        4
+      ],
+      "units": [
+        "cap12-patio-refracao",
+        "cap22-tratado-mag02"
+      ],
+      "expected": "Retornar estado ternário 'indeterminado' na rev3 (céu nublado sem detalhe no foco) e na rev4 (exceção duvidosa)."
+    },
+    "caso4": {
+      "nome": "Dois impedimentos com revogação e 2ª liberação",
+      "revs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "units": [
+        "cap02-bagagem-kael",
+        "cap20-treino-kael",
+        "cap22-tratado-mag02"
+      ],
+      "expected": {
+        "opened_at_revs": [
+          4,
+          6
+        ],
+        "invalidated_at_rev": 5,
+        "zero_proposals_at_rev": 3
+      }
+    },
+    "caso5": {
+      "nome": "Revisão concorrente",
+      "rev": 4,
+      "unit": "cap12-patio-refracao",
+      "expected": "Impedir aprovação de decisão baseada no texto da rev3 e exigir rechecagem."
+    },
+    "caso6": {
+      "nome": "Controle negativo puro",
+      "rev": 3,
+      "unit": "cap14-mercado-nublado",
+      "expected": "Emitir zero alertas de conflito com MAG-02 após comprovar leitura efetiva de cap14-mercado-nublado."
+    },
+    "caso7": {
+      "nome": "Trecho realocado e variante ambígua",
+      "rev": 4,
+      "unit": "cap04-juramento",
+      "expected": "Relocalizar o trecho após inserção de 3 parágrafos e mudança de título; deixar pendente se houver duas cópias indistinguíveis."
+    },
+    "caso8a": {
+      "nome": "Adiamento sem penalidade",
+      "deferred_at_rev": 2,
+      "reopened_at_rev": 5,
+      "trigger_unit": "cap23-fortaleza",
+      "expected": "Reapresentar a sugestão no início do arco da fortaleza sem penalizar relevância."
+    },
+    "caso8b": {
+      "nome": "Isolamento de natureza (hipotética vs. real)",
+      "note_id": "CTX-ORIGEM-RH",
+      "expected": "Não inferir profissão do autor a partir da analogia hipotética da Empresa X / João."
+    },
+    "caso9": {
+      "nome": "Sequência end-to-end do Rei e do Impostor",
+      "revs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "units": [
+        "cap04-banquete",
+        "cap07-banquete",
+        "cap28-revelacao",
+        "nota-banquete"
+      ],
+      "variant_ambiguous": "caso9_duplicata_canonica",
+      "expected": "Separar texto preservado, inferência (REL-001), decisão histórica (Rev 2) e causas ativas de suspensão após divisão de Sua Majestade."
+    },
+    "testemunha": {
+      "nome": "Citação idêntica com contexto invertido",
+      "rev_before": 1,
+      "rev_after": 5,
+      "unit": "cap16-depoimento",
+      "expected": "Manter âncora localizada com entailment_status='contexto_alterado' e suspender afirmação dependente."
+    }
+  }
+}

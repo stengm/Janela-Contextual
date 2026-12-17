@@ -1,0 +1,3 @@
+# Capítulo 20 — A Origem do Aprendizado
+
+Ainda durante o prólogo da campanha, semanas antes da fuga noturna do primeiro ato na capital, Kael já havia aprendido e dominado os fundamentos práticos da refração luminosa. Nos exercícios iniciais de campo, ele demonstrou firmeza ao alinhar feixes curtos e controlar a intensidade sem supervisão, o que tornava plenamente verossímil que recorresse à técnica muito antes da crise nos portões reais. Seu antigo preceptor confirmara o progresso em duas avaliações formais diante dos oficiais de instrução, registrando que o aprendiz já manipulava lentes e focos de cobre com segurança mesmo sob pressão imediata de perseguição em terrenos irregulares e escuros.

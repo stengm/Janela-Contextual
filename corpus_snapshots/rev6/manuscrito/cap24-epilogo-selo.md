@@ -1,0 +1,3 @@
+# Capítulo 24 — O Último Selo da Torre Norte
+
+No último dia antes do degelo nas montanhas altas, o silêncio cobriu as galerias superiores da cidadela enquanto os sobreviventes reuniam as crônicas dispersas da guerra. Sob o eclipse de zinco da torre norte, o selo final se partiu em três. As cinzas frias assentaram sobre o pátio vazio, e os escribas fecharam os livros de registro com fivelas de latão para preservar o relato exato de cada aliança, cada erro e cada sacrifício que sustentou o reino até a aurora seguinte. As bandeiras rasgadas permaneceram hasteadas sobre as ameias frias como lembrança silenciosa dos dias de cerco que antecederam a reconstrução das províncias do norte e o retorno das caravanas pelos vales.

@@ -1,0 +1,381 @@
+{
+  "project_id": "as-cinzas-de-valdris",
+  "project_rev": 2,
+  "changelog": [
+    "Adicionado cap28-revelacao.",
+    "Atualizado cap22-tratado-mag02.",
+    "Registradas decisões editoriais iniciais (SUG-FORT-01, DEC-001, DEC-002)."
+  ],
+  "author_events": [
+    {
+      "id": "SUG-FORT-01",
+      "introduced_in_rev": 2,
+      "tipo": "sugestao_editorial",
+      "acao": "adiar",
+      "descricao": "Desenvolver o passado da guarda do portão norte com Kael.",
+      "condicao_retomada": "Quando o arco da fortaleza começar",
+      "actor": "autor"
+    },
+    {
+      "id": "DEC-001",
+      "introduced_in_rev": 2,
+      "tipo": "decisao_pista",
+      "acao": "explorar_em_revisao_futura",
+      "descricao": "Explorar em revisão futura a possível ligação entre o gesto à mesa no banquete e a marca na palma do impostor.",
+      "actor": "autor"
+    },
+    {
+      "id": "DEC-002",
+      "introduced_in_rev": 2,
+      "tipo": "decisao_redacao",
+      "acao": "preservar_redacao",
+      "descricao": "Preservar a redação exata da passagem das mãos sob a toalha no banquete.",
+      "actor": "autor"
+    }
+  ],
+  "conversational_notes": [
+    {
+      "id": "CTX-ORIGEM-RH",
+      "natureza": "hipotetica",
+      "resumo": "Exemplo ilustrativo de escala da Empresa X: João nunca pode folgar às terças-feiras."
+    }
+  ],
+  "units": [
+    {
+      "unit_id": "cap01-portoes",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 1 — Os Portões de Cinza",
+      "path": "manuscrito/cap01-portoes.md",
+      "entities_hint": [
+        "Kael"
+      ],
+      "word_count": 140
+    },
+    {
+      "unit_id": "cap02-bagagem-kael",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 2 — A Mochila de Viagem",
+      "path": "manuscrito/cap02-bagagem-kael.md",
+      "entities_hint": [
+        "Kael",
+        "Lira"
+      ],
+      "word_count": 119
+    },
+    {
+      "unit_id": "cap03-taverna",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 3 — O Pátio da Taverna Velha",
+      "path": "manuscrito/cap03-taverna.md",
+      "entities_hint": [
+        "Daro"
+      ],
+      "word_count": 138
+    },
+    {
+      "unit_id": "cap04-banquete",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 4 — O Banquete Real",
+      "path": "manuscrito/cap04-banquete.md",
+      "entities_hint": [],
+      "word_count": 133
+    },
+    {
+      "unit_id": "cap04-juramento",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 4 — O Juramento na Sala de Pedra",
+      "path": "manuscrito/cap04-juramento.md",
+      "entities_hint": [],
+      "word_count": 132
+    },
+    {
+      "unit_id": "cap05-arquivo",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 5 — A Sala dos Mapas Úmidos",
+      "path": "manuscrito/cap05-arquivo.md",
+      "entities_hint": [
+        "Bram",
+        "Lira"
+      ],
+      "word_count": 142
+    },
+    {
+      "unit_id": "cap06-vigilia-fria",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 6 — Vigília na Muralha Oeste",
+      "path": "manuscrito/cap06-vigilia-fria.md",
+      "entities_hint": [
+        "Guarda Selene"
+      ],
+      "word_count": 141
+    },
+    {
+      "unit_id": "cap08-mercado-especiarias",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 8 — As Barracas de Especiarias",
+      "path": "manuscrito/cap08-mercado-especiarias.md",
+      "entities_hint": [
+        "Lira"
+      ],
+      "word_count": 143
+    },
+    {
+      "unit_id": "cap09-promessa-lira",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 9 — O Acordo de Suprimentos",
+      "path": "manuscrito/cap09-promessa-lira.md",
+      "entities_hint": [
+        "Varen",
+        "Lira",
+        "Bram"
+      ],
+      "word_count": 129
+    },
+    {
+      "unit_id": "cap10-biblioteca",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 10 — O Inventário da Ala Sul",
+      "path": "manuscrito/cap10-biblioteca.md",
+      "entities_hint": [
+        "Bram"
+      ],
+      "word_count": 122
+    },
+    {
+      "unit_id": "cap11-oficina-orin",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 11 — A Forja de Mestre Orin",
+      "path": "manuscrito/cap11-oficina-orin.md",
+      "entities_hint": [
+        "Mestre Orin",
+        "Kael"
+      ],
+      "word_count": 137
+    },
+    {
+      "unit_id": "cap12-patio-refracao",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 12 — O Ensaio no Pátio",
+      "path": "manuscrito/cap12-patio-refracao.md",
+      "entities_hint": [
+        "Kael",
+        "Lira"
+      ],
+      "word_count": 121
+    },
+    {
+      "unit_id": "cap13-ponte",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 13 — A Travessia da Ponte de Pedra",
+      "path": "manuscrito/cap13-ponte.md",
+      "entities_hint": [
+        "Lira"
+      ],
+      "word_count": 134
+    },
+    {
+      "unit_id": "cap14-mercado-nublado",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 14 — A Praça do Mercado",
+      "path": "manuscrito/cap14-mercado-nublado.md",
+      "entities_hint": [
+        "Kael"
+      ],
+      "word_count": 131
+    },
+    {
+      "unit_id": "cap15-promessa-bram",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 15 — A Escolta do Correio",
+      "path": "manuscrito/cap15-promessa-bram.md",
+      "entities_hint": [
+        "Varen",
+        "Bram"
+      ],
+      "word_count": 127
+    },
+    {
+      "unit_id": "cap16-depoimento",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 16 — O Registro da Testemunha",
+      "path": "manuscrito/cap16-depoimento.md",
+      "entities_hint": [
+        "Varen"
+      ],
+      "word_count": 110
+    },
+    {
+      "unit_id": "cap17-horta-mosteiro",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 17 — O Claustro das Ervas",
+      "path": "manuscrito/cap17-horta-mosteiro.md",
+      "entities_hint": [
+        "Bram",
+        "Irmã Helena"
+      ],
+      "word_count": 136
+    },
+    {
+      "unit_id": "cap18-jantar-rumor",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 18 — Rumores à Mesa dos Escrivães",
+      "path": "manuscrito/cap18-jantar-rumor.md",
+      "entities_hint": [
+        "Bram"
+      ],
+      "word_count": 132
+    },
+    {
+      "unit_id": "cap19-estrada-chuva",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 19 — O Temporal na Estrada Real",
+      "path": "manuscrito/cap19-estrada-chuva.md",
+      "entities_hint": [
+        "Kael",
+        "Lira"
+      ],
+      "word_count": 134
+    },
+    {
+      "unit_id": "cap20-treino-kael",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 20 — A Origem do Aprendizado",
+      "path": "manuscrito/cap20-treino-kael.md",
+      "entities_hint": [
+        "Kael"
+      ],
+      "word_count": 110
+    },
+    {
+      "unit_id": "cap21-estabulo",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 21 — Ferragens e Selas na Madrugada",
+      "path": "manuscrito/cap21-estabulo.md",
+      "entities_hint": [
+        "Bram"
+      ],
+      "word_count": 135
+    },
+    {
+      "unit_id": "cap22-tratado-mag02",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 22 — O Tratado da Refração (MAG-02)",
+      "path": "manuscrito/cap22-tratado-mag02.md",
+      "entities_hint": [
+        "MAG-02"
+      ],
+      "word_count": 126
+    },
+    {
+      "unit_id": "cap25-marcenaria",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 25 — A Oficina dos Arcos e Remos",
+      "path": "manuscrito/cap25-marcenaria.md",
+      "entities_hint": [
+        "Lira"
+      ],
+      "word_count": 135
+    },
+    {
+      "unit_id": "cap26-salinas",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 26 — As Salinas do Estuário",
+      "path": "manuscrito/cap26-salinas.md",
+      "entities_hint": [
+        "Kael"
+      ],
+      "word_count": 120
+    },
+    {
+      "unit_id": "cap27-moinho",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 27 — A Roda do Moinho Antigo",
+      "path": "manuscrito/cap27-moinho.md",
+      "entities_hint": [
+        "Bram"
+      ],
+      "word_count": 126
+    },
+    {
+      "unit_id": "cap28-revelacao",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 28 — A Máscara Cai no Salão",
+      "path": "manuscrito/cap28-revelacao.md",
+      "entities_hint": [
+        "Varen",
+        "Kael"
+      ],
+      "word_count": 119
+    },
+    {
+      "unit_id": "cap29-observatorio",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 29 — As Lentes da Torre Alta",
+      "path": "manuscrito/cap29-observatorio.md",
+      "entities_hint": [
+        "Lira"
+      ],
+      "word_count": 120
+    },
+    {
+      "unit_id": "cap30-lavanderia",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 30 — Os Tanques da Colina Baixa",
+      "path": "manuscrito/cap30-lavanderia.md",
+      "entities_hint": [
+        "Criado Telo"
+      ],
+      "word_count": 128
+    },
+    {
+      "unit_id": "cap31-cartorio",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 31 — O Selo das Escrituras Rurais",
+      "path": "manuscrito/cap31-cartorio.md",
+      "entities_hint": [
+        "Bram"
+      ],
+      "word_count": 131
+    },
+    {
+      "unit_id": "cap32-cais-neblina",
+      "document_id": "manuscrito",
+      "source_role": "canonico",
+      "title": "Capítulo 32 — Desembarque na Neblina",
+      "path": "manuscrito/cap32-cais-neblina.md",
+      "entities_hint": [
+        "Kael"
+      ],
+      "word_count": 135
+    }
+  ]
+}

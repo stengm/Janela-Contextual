@@ -1,0 +1,3 @@
+# Capítulo 26 — As Salinas do Estuário
+
+Os tanques rasos das salinas brilhavam como espelhos turvos sob o vento constante da costa leste. Trabalhadores de chapéus largos de palha raspavam os cristais brancos com rodos de madeira compridos, formando pequenos montes triangulares ao longo das passarelas de tábuas salgadas. Kael acompanhou o inspetor de sal na verificação dos selos de pureza das barricas que seriam embarcadas no fim da tarde para as cidades do interior. Uma garça branca pousou silenciosa na extremidade do dique mais distante, observando os canais onde a maré começava a recuar devagar. Kael assinou a guia de embarque em duas vias, guardou o exemplar dobrado na pasta de couro e voltou ao cais antes que o nevoeiro costeiro cobrisse as boias do canal.

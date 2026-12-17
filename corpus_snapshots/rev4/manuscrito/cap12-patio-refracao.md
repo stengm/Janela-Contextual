@@ -1,0 +1,3 @@
+# Capítulo 12 — O Ensaio no Pátio
+
+Ao meio-dia em ponto, o pátio central da cidadela continuava sob um céu nublado e cinzento, com vento constante agitando os estandartes das torres de calcário. Kael posicionou o prisma de quartzo diante de um prato de estanho gasto colocado sobre o banco de pedra e ativou o feitiço de refração para tentar projetar o sinal luminoso além do desfiladeiro. O texto deixa em aberto se o prato opaco refletia qualquer claridade útil ou se algum raio solar alcançou o foco no instante exato da conjuração. Lira cronometrou o intervalo com a ampulheta de bolso e registrou o ensaio com reservas no caderno antes de recolher os equipamentos. O vento frio obrigou ambos a encerrarem os testes no pátio antes da troca dos sentinelas.

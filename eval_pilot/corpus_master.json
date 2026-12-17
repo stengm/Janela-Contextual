@@ -1,0 +1,70 @@
+{
+  "project_id": "as-cinzas-de-valdris",
+  "revisions": {
+    "rev1": {
+      "project_rev": 1,
+      "canonical_count": 29,
+      "draft_count": 0,
+      "distractor_count": 19,
+      "changelog": [
+        "Versão inicial do manuscrito (29 unidades canônicas)."
+      ]
+    },
+    "rev2": {
+      "project_rev": 2,
+      "canonical_count": 30,
+      "draft_count": 0,
+      "distractor_count": 19,
+      "changelog": [
+        "Adicionado cap28-revelacao.",
+        "Atualizado cap22-tratado-mag02.",
+        "Registradas decisões editoriais iniciais (SUG-FORT-01, DEC-001, DEC-002)."
+      ]
+    },
+    "rev3": {
+      "project_rev": 3,
+      "canonical_count": 30,
+      "draft_count": 0,
+      "distractor_count": 19,
+      "changelog": [
+        "Atualizado cap12-patio-refracao.",
+        "Atualizado cap14-mercado-nublado.",
+        "Atualizado cap02-bagagem-kael.",
+        "Registro de elenco atualizado para Rei Aldric e O Usurpador."
+      ]
+    },
+    "rev4": {
+      "project_rev": 4,
+      "canonical_count": 31,
+      "draft_count": 1,
+      "distractor_count": 20,
+      "changelog": [
+        "Atualizado cap04-juramento.",
+        "Atualizado cap04-banquete; adicionado cap07-banquete e rascunhos/nota-banquete.md.",
+        "Atualizado cap20-treino-kael.",
+        "Atualizado cap22-tratado-mag02 e cap12-patio-refracao."
+      ]
+    },
+    "rev5": {
+      "project_rev": 5,
+      "canonical_count": 32,
+      "draft_count": 1,
+      "distractor_count": 20,
+      "changelog": [
+        "Atualizado cap22-tratado-mag02.",
+        "Adicionado cap23-fortaleza.",
+        "Atualizado cap16-depoimento."
+      ]
+    },
+    "rev6": {
+      "project_rev": 6,
+      "canonical_count": 33,
+      "draft_count": 1,
+      "distractor_count": 20,
+      "changelog": [
+        "Atualizado cap22-tratado-mag02.",
+        "Adicionado cap24-epilogo-selo."
+      ]
+    }
+  }
+}

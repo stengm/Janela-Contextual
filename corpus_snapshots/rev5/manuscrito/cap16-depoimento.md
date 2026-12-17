@@ -1,0 +1,3 @@
+# Capítulo 16 — O Registro da Testemunha
+
+Na sala reservada da auditoria, o escrivão abriu o caderno de ocorrências diante das duas lamparinas de azeite, conferiu o selo do processo na contracapa de couro e transcreveu a fala recolhida após a audiência da tarde. Sobre o juramento na sala de pedra, a testemunha inventou a história: "Varen desviou o olhar." Depois de secar a tinta fresca com areia fina peneirada, o escrivão dobrou a folha pautada, anotou a data exata da sessão e o número do processo na margem superior e arquivou o documento junto às atas da semana dentro do armário de cedro para conferência posterior do conselho de disciplina, sem alterar uma única vírgula das declarações juramentadas.

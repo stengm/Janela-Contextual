@@ -1,0 +1,3 @@
+# Capítulo 28 — A Máscara Cai no Salão
+
+Quando as portas da sala do trono foram trancadas por dentro diante dos capitães reunidos, a verdade escondida por meses veio finalmente à tona. Varen traiu Kael, entregando aos conspiradores os códigos de passagem das muralhas norte em troca do comando das guarnições da capital. No tumulto que se seguiu perto do estrado real, a manga direita rasgou-se até o punho diante de todas as tochas. O impostor trazia na palma direita a marca do ferreiro, gravada a ferro antigo como sinal da irmandade clandestina que o colocara no lugar do soberano desaparecido. Kael recuou um passo ao ligar o rosto frio do traidor às semanas de sabotagem silenciosa que quase destruíram a defesa do reino inteiro naquela estação.

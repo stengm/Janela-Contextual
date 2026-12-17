@@ -1,0 +1,3 @@
+# Capítulo 27 — A Roda do Moinho Antigo
+
+A roda de madeira do moinho de vento norte rangia em cadência grave a cada volta da correnteza que descia da barragem alta. Dentro da casa de pedra caiada, o pó fino de trigo flutuava em nuvens leves ao redor das mós de granito, cobrindo os ombros do moleiro e as vigas escuras do teto. Bram ajudou a empilhar seis sacos costurados de farinha clara perto da porta da carroça e conferiu o peso na romana de ferro pendurada no caibro central. O moleiro reclamou da seca do verão passado, que reduzira o nível da levada durante duas semanas críticas, mas comemorou a qualidade dos grãos colhidos na várzea. Depois de fechar a balança, ambos dividiram um pedaço de broa morna sentados na soleira de granito.

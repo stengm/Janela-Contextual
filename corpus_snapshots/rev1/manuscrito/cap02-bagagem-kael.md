@@ -1,0 +1,3 @@
+# Capítulo 2 — A Mochila de Viagem
+
+Antes da partida pela porta norte, Kael abriu a mochila de couro sobre o banco do alojamento para conferir o peso de cada volume diante de Lira. O inventário precisava comportar marchas longas por trilhas estreitas sem atrasar a coluna principal. Entre as dobras da manta de lã, Kael carregava provisões secas, uma pederneira de aço e mapas dobrados, sem menção explícita a qualquer cristal de reserva em sua bagagem pessoal. Lira anotou os itens essenciais no caderno de viagem, verificou as costuras das alças e ajudou a prender o odre lateral antes que os clarins chamassem os exploradores para a saída. Os cavalos já aguardavam selados junto ao portão interno sob a supervisão silenciosa dos escudeiros de plantão.

@@ -1,0 +1,3 @@
+# Capítulo 12 — O Ensaio no Pátio
+
+Ao meio-dia em ponto, o pátio central da cidadela amanhecera sob um céu nublado e cinzento, com bruma leve deslizando entre as torres de calcário. Kael posicionou o prisma de quartzo sobre a pedra fria, alinhou o foco de cobre com o arco leste e ativou o feitiço de refração para projetar o sinal luminoso além do desfiladeiro. A descrição da cena não registra se algum raio de sol conseguiu romper as nuvens e atingir diretamente o foco no instante exato da conjuração. Lira cronometrou o intervalo com a ampulheta de bolso e anotou a distância observada no caderno de ensaios antes de recolher os suportes de madeira. Nenhum dos dois anotou no diário como a claridade do pátio evoluiu nos segundos seguintes ao experimento.

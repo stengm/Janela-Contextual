@@ -1,0 +1,55 @@
+name: Test Suite (73 Tests)
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Verify SQLite and FTS5 availability
+        run: |
+          python -B -X utf8 -c "import sqlite3; print('SQLite:', sqlite3.sqlite_version); c = sqlite3.connect(':memory:'); c.execute('CREATE VIRTUAL TABLE t USING fts5(x)'); print('FTS5 OK')"
+
+      - name: Run Cycle 1 unit tests (13)
+        run: python -B -X utf8 -m unittest discover -s ciclo1 -v
+
+      - name: Run Cycle 1 independent audit (11)
+        run: python -B -X utf8 gpt/checar_ciclo1.py
+
+      - name: Run Cycle 2 isolation tests (11)
+        run: python -B -X utf8 -m unittest discover -s ciclo2 -v
+
+      - name: Run Cycle 2 independent audit (14)
+        run: python -B -X utf8 gpt/checar_ciclo2.py
+
+      - name: Run Cycle 3 harness tests (8)
+        run: python -B -X utf8 -m unittest discover -s ciclo3 -v
+
+      - name: Run Cycle 3 independent audit (16)
+        run: python -B -X utf8 gpt/checar_ciclo3.py
+
+      - name: Verify working tree stays clean
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "Tests modified tracked or untracked files:"
+            git status --short
+            exit 1
+          fi

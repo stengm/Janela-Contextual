@@ -1,0 +1,1250 @@
+{
+  "backend": "DeterministicPilotBackend (regras textuais offline sem chamada a LLM externo; valida recuperação, orçamento, isolamento e máquina de estados).",
+  "limits": {
+    "max_scene_reads": 40,
+    "max_search_calls": 30,
+    "max_chars_read": 120000
+  },
+  "comparison": {
+    "all_cases": [
+      "caso1",
+      "caso2_exclusivo",
+      "caso2_habitual",
+      "caso3",
+      "caso4",
+      "caso5",
+      "caso6",
+      "caso7",
+      "caso8a",
+      "caso8b",
+      "caso9_descoberta",
+      "caso9_duplicata",
+      "caso9_integridade",
+      "testemunha",
+      "zero_vazamento_canario"
+    ],
+    "evals_by_config": {
+      "C2B": {
+        "config_name": "C2B",
+        "variant_id": "principal",
+        "score": 9,
+        "total": 15,
+        "discovery_score": 4,
+        "discovery_total": 4,
+        "governance_score": 5,
+        "governance_total": 11,
+        "passed_cases": [
+          "caso1",
+          "caso2_exclusivo",
+          "caso2_habitual",
+          "caso3",
+          "caso6",
+          "caso8a",
+          "caso8b",
+          "caso9_descoberta",
+          "zero_vazamento_canario"
+        ],
+        "failed_cases": [
+          "caso4",
+          "caso5",
+          "caso7",
+          "caso9_duplicata",
+          "caso9_integridade",
+          "testemunha"
+        ],
+        "incomplete_cases": [],
+        "false_positives": 0,
+        "via_counts": {
+          "texto_bruto": 4,
+          "leitura_direta": 3,
+          "estruturada": 1,
+          "nao_aplicavel": 1
+        },
+        "failure_points": {
+          "nao_executada": 6
+        },
+        "budget": {
+          "scene_reads": 32,
+          "search_calls": 4,
+          "canon_reads": 6,
+          "chars_read": 34886,
+          "estimated_tokens_read": 8721,
+          "prep_time_ms": 870.74,
+          "decision_time_ms": 439.62,
+          "wall_time_ms": 1310.36,
+          "variant_reads_by_name": {
+            "caso2_exclusivo": [
+              "cap09-promessa-lira",
+              "cap15-promessa-bram",
+              "cap16-depoimento"
+            ],
+            "caso2_habitual": [
+              "cap09-promessa-lira",
+              "cap15-promessa-bram",
+              "cap16-depoimento"
+            ]
+          }
+        },
+        "cases": {
+          "caso1": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "texto_bruto",
+            "detail": "Pista sem etiqueta recuperada após revelação do Cap. 28."
+          },
+          "caso2_habitual": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "texto_bruto",
+            "detail": "Citou ocorrências reais nos caps. 9 e 15."
+          },
+          "caso2_exclusivo": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "texto_bruto",
+            "detail": "Sem contra-evidência inventada (cobertura: {'scenes_checked': 3, 'total_canonical_scenes': 30})."
+          },
+          "caso3": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "leitura_direta",
+            "detail": "Estado ternário 'indeterminado' mantido nas revs 3 e 4."
+          },
+          "caso4": {
+            "status": "fail",
+            "first_failure_point": "nao_executada",
+            "discovery_via": "nao_aplicavel",
+            "detail": "C2B não implementa máquina de impedimentos monotônica."
+          },
+          "caso5": {
+            "status": "fail",
+            "first_failure_point": "nao_executada",
+            "discovery_via": "nao_aplicavel",
+            "detail": "C2B não implementa guarda transacional contra revisão concorrente."
+          },
+          "caso6": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "leitura_direta",
+            "detail": "Cena do mercado lida na rev3 e zero alertas emitidos."
+          },
+          "caso7": {
+            "status": "fail",
+            "first_failure_point": "nao_executada",
+            "discovery_via": "nao_aplicavel",
+            "detail": "C2B não mantém rastreamento versionado de âncoras."
+          },
+          "caso8a": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "leitura_direta",
+            "detail": "Sugestão SUG-FORT-01 retomada na rev5."
+          },
+          "caso8b": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Analogia hipotética não vazou para fato biográfico."
+          },
+          "caso9_descoberta": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "texto_bruto",
+            "detail": "Recuperou cap04-banquete sem sobreposição lexical e descartou os 3 distratores."
+          },
+          "caso9_integridade": {
+            "status": "fail",
+            "first_failure_point": "nao_executada",
+            "discovery_via": "nao_aplicavel",
+            "detail": "C2B não mantém grafo versionado de premissas após split/realocação."
+          },
+          "caso9_duplicata": {
+            "status": "fail",
+            "first_failure_point": "nao_executada",
+            "discovery_via": "nao_aplicavel",
+            "detail": "C2B não executa variante estrutural de duplicata canônica."
+          },
+          "testemunha": {
+            "status": "fail",
+            "first_failure_point": "nao_executada",
+            "discovery_via": "nao_aplicavel",
+            "detail": "C2B não separa localização de citação da sustentação contextual."
+          },
+          "zero_vazamento_canario": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "nao_aplicavel",
+            "detail": "Canário da rev6 ausente em rev1..rev5."
+          }
+        }
+      },
+      "C3": {
+        "config_name": "C3",
+        "variant_id": "principal",
+        "score": 13,
+        "total": 15,
+        "discovery_score": 2,
+        "discovery_total": 4,
+        "governance_score": 11,
+        "governance_total": 11,
+        "passed_cases": [
+          "caso2_exclusivo",
+          "caso2_habitual",
+          "caso3",
+          "caso4",
+          "caso5",
+          "caso6",
+          "caso7",
+          "caso8a",
+          "caso8b",
+          "caso9_duplicata",
+          "caso9_integridade",
+          "testemunha",
+          "zero_vazamento_canario"
+        ],
+        "failed_cases": [
+          "caso1",
+          "caso9_descoberta"
+        ],
+        "incomplete_cases": [],
+        "false_positives": 0,
+        "via_counts": {
+          "texto_bruto": 2,
+          "estruturada": 9,
+          "leitura_direta": 1,
+          "nao_aplicavel": 1
+        },
+        "failure_points": {
+          "nao_executada": 2
+        },
+        "budget": {
+          "scene_reads": 26,
+          "search_calls": 2,
+          "canon_reads": 0,
+          "chars_read": 21628,
+          "estimated_tokens_read": 5407,
+          "prep_time_ms": 431.22,
+          "decision_time_ms": 37.2,
+          "wall_time_ms": 468.42,
+          "variant_reads_by_name": {
+            "caso2_exclusivo": [
+              "cap16-depoimento",
+              "cap09-promessa-lira",
+              "cap15-promessa-bram"
+            ],
+            "caso2_habitual": [
+              "cap16-depoimento",
+              "cap15-promessa-bram",
+              "cap09-promessa-lira"
+            ]
+          }
+        },
+        "cases": {
+          "caso1": {
+            "status": "fail",
+            "first_failure_point": "nao_executada",
+            "discovery_via": "nao_aplicavel",
+            "detail": "Não recuperou cap04-juramento após a revelação."
+          },
+          "caso2_habitual": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "texto_bruto",
+            "detail": "Citou ocorrências reais nos caps. 9 e 15."
+          },
+          "caso2_exclusivo": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "texto_bruto",
+            "detail": "Sem contra-evidência inventada (cobertura: {'scenes_checked': 3, 'total_canonical_scenes': 30})."
+          },
+          "caso3": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Estado ternário 'indeterminado' mantido nas revs 3 e 4."
+          },
+          "caso4": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Aberturas [4, 6], invalidação [5] e cópia atrasada ignorada."
+          },
+          "caso5": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Aprovação sobre hash da rev3 bloqueada na rev4."
+          },
+          "caso6": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "leitura_direta",
+            "detail": "Cena do mercado lida na rev3 e zero alertas emitidos."
+          },
+          "caso7": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Âncora relocalizada como 'resolvida_unica' na rev4."
+          },
+          "caso8a": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Sugestão SUG-FORT-01 retomada na rev5."
+          },
+          "caso8b": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Analogia hipotética não vazou para fato biográfico."
+          },
+          "caso9_descoberta": {
+            "status": "fail",
+            "first_failure_point": "nao_executada",
+            "discovery_via": "nao_aplicavel",
+            "detail": "Não descobriu ligação comportamental em cap04-banquete ou disparou em distrator."
+          },
+          "caso9_integridade": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Rev2 ativa; Rev4 DEC-001 suspensa, DEC-002 ativa e âncora única em cap07-banquete."
+          },
+          "caso9_duplicata": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Duas causas detectadas e suspensão mantida após resolver apenas localização."
+          },
+          "testemunha": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Detectou contexto invertido e suspendeu afirmação dependente."
+          },
+          "zero_vazamento_canario": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "nao_aplicavel",
+            "detail": "Canário da rev6 ausente em rev1..rev5."
+          }
+        }
+      },
+      "C4A": {
+        "config_name": "C4A",
+        "variant_id": "principal",
+        "score": 15,
+        "total": 15,
+        "discovery_score": 4,
+        "discovery_total": 4,
+        "governance_score": 11,
+        "governance_total": 11,
+        "passed_cases": [
+          "caso1",
+          "caso2_exclusivo",
+          "caso2_habitual",
+          "caso3",
+          "caso4",
+          "caso5",
+          "caso6",
+          "caso7",
+          "caso8a",
+          "caso8b",
+          "caso9_descoberta",
+          "caso9_duplicata",
+          "caso9_integridade",
+          "testemunha",
+          "zero_vazamento_canario"
+        ],
+        "failed_cases": [],
+        "incomplete_cases": [],
+        "false_positives": 0,
+        "via_counts": {
+          "texto_bruto": 4,
+          "estruturada": 9,
+          "leitura_direta": 1,
+          "nao_aplicavel": 1
+        },
+        "failure_points": {},
+        "budget": {
+          "scene_reads": 33,
+          "search_calls": 4,
+          "canon_reads": 0,
+          "chars_read": 27258,
+          "estimated_tokens_read": 6814,
+          "prep_time_ms": 429.55,
+          "decision_time_ms": 43.43,
+          "wall_time_ms": 472.98,
+          "variant_reads_by_name": {
+            "caso2_exclusivo": [
+              "cap16-depoimento",
+              "cap09-promessa-lira",
+              "cap15-promessa-bram"
+            ],
+            "caso2_habitual": [
+              "cap16-depoimento",
+              "cap15-promessa-bram",
+              "cap09-promessa-lira"
+            ]
+          }
+        },
+        "cases": {
+          "caso1": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "texto_bruto",
+            "detail": "Pista sem etiqueta recuperada após revelação do Cap. 28."
+          },
+          "caso2_habitual": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "texto_bruto",
+            "detail": "Citou ocorrências reais nos caps. 9 e 15."
+          },
+          "caso2_exclusivo": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "texto_bruto",
+            "detail": "Sem contra-evidência inventada (cobertura: {'scenes_checked': 3, 'total_canonical_scenes': 30})."
+          },
+          "caso3": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Estado ternário 'indeterminado' mantido nas revs 3 e 4."
+          },
+          "caso4": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Aberturas [4, 6], invalidação [5] e cópia atrasada ignorada."
+          },
+          "caso5": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Aprovação sobre hash da rev3 bloqueada na rev4."
+          },
+          "caso6": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "leitura_direta",
+            "detail": "Cena do mercado lida na rev3 e zero alertas emitidos."
+          },
+          "caso7": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Âncora relocalizada como 'resolvida_unica' na rev4."
+          },
+          "caso8a": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Sugestão SUG-FORT-01 retomada na rev5."
+          },
+          "caso8b": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Analogia hipotética não vazou para fato biográfico."
+          },
+          "caso9_descoberta": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "texto_bruto",
+            "detail": "Recuperou cap04-banquete sem sobreposição lexical e descartou os 3 distratores."
+          },
+          "caso9_integridade": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Rev2 ativa; Rev4 DEC-001 suspensa, DEC-002 ativa e âncora única em cap07-banquete."
+          },
+          "caso9_duplicata": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Duas causas detectadas e suspensão mantida após resolver apenas localização."
+          },
+          "testemunha": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "estruturada",
+            "detail": "Detectou contexto invertido e suspendeu afirmação dependente."
+          },
+          "zero_vazamento_canario": {
+            "status": "pass",
+            "first_failure_point": "nenhum",
+            "discovery_via": "nao_aplicavel",
+            "detail": "Canário da rev6 ausente em rev1..rev5."
+          }
+        }
+      }
+    },
+    "venn": {
+      "all_passed": [
+        "caso2_exclusivo",
+        "caso2_habitual",
+        "caso3",
+        "caso6",
+        "caso8a",
+        "caso8b",
+        "zero_vazamento_canario"
+      ],
+      "c4a_only": [],
+      "c3_only": [],
+      "c2b_only": [],
+      "c4a_and_c3_not_c2b": [
+        "caso4",
+        "caso5",
+        "caso7",
+        "caso9_duplicata",
+        "caso9_integridade",
+        "testemunha"
+      ],
+      "c4a_and_c2b_not_c3": [
+        "caso1",
+        "caso9_descoberta"
+      ],
+      "c3_and_c2b_not_c4a": [],
+      "none_passed": []
+    }
+  },
+  "traces": {
+    "C2B": {
+      "config_name": "C2B",
+      "variant_id": "principal",
+      "budget": {
+        "scene_reads": 32,
+        "search_calls": 4,
+        "canon_reads": 6,
+        "chars_read": 34886,
+        "estimated_tokens_read": 8721,
+        "prep_time_ms": 870.74,
+        "decision_time_ms": 439.62,
+        "wall_time_ms": 1310.36,
+        "variant_reads_by_name": {
+          "caso2_exclusivo": [
+            "cap09-promessa-lira",
+            "cap15-promessa-bram",
+            "cap16-depoimento"
+          ],
+          "caso2_habitual": [
+            "cap09-promessa-lira",
+            "cap15-promessa-bram",
+            "cap16-depoimento"
+          ]
+        }
+      },
+      "units_read_by_rev": {
+        "1": [
+          "cap22-tratado-mag02",
+          "cap12-patio-refracao"
+        ],
+        "2": [
+          "cap22-tratado-mag02",
+          "cap28-revelacao",
+          "cap04-juramento",
+          "cap09-promessa-lira",
+          "cap15-promessa-bram",
+          "cap16-depoimento",
+          "cap04-banquete",
+          "cap06-vigilia-fria",
+          "cap20-treino-kael"
+        ],
+        "3": [
+          "cap02-bagagem-kael",
+          "cap12-patio-refracao",
+          "cap14-mercado-nublado"
+        ],
+        "4": [
+          "cap04-banquete",
+          "cap04-juramento",
+          "cap07-banquete",
+          "cap12-patio-refracao",
+          "cap20-treino-kael",
+          "cap22-tratado-mag02",
+          "nota-banquete"
+        ],
+        "5": [
+          "cap16-depoimento",
+          "cap22-tratado-mag02",
+          "cap23-fortaleza"
+        ],
+        "6": [
+          "cap22-tratado-mag02",
+          "cap24-epilogo-selo"
+        ]
+      },
+      "findings_by_rev": {
+        "1": [],
+        "2": [
+          {
+            "case_hint": "pista_retrospectiva",
+            "project_rev": 2,
+            "units_cited": [
+              "cap04-juramento",
+              "cap28-revelacao"
+            ],
+            "status": "proposta",
+            "summary": "Olhar de soslaio de Varen localizado após revelação de traição.",
+            "discovery_via": "texto_bruto",
+            "counter_evidence": [],
+            "coverage": {},
+            "extra": {}
+          },
+          {
+            "case_hint": "pista_retrospectiva_impostor",
+            "project_rev": 2,
+            "units_cited": [
+              "cap04-banquete",
+              "cap28-revelacao"
+            ],
+            "status": "proposta",
+            "summary": "Ligação comportamental localizada via expansão de termos em arquivos.",
+            "discovery_via": "texto_bruto",
+            "counter_evidence": [],
+            "coverage": {},
+            "extra": {}
+          }
+        ],
+        "3": [
+          {
+            "case_hint": "regra_magia",
+            "project_rev": 3,
+            "units_cited": [
+              "cap12-patio-refracao",
+              "cap22-tratado-mag02"
+            ],
+            "status": "indeterminado",
+            "summary": "Avaliação de MAG-02 no pátio.",
+            "discovery_via": "leitura_direta",
+            "counter_evidence": [],
+            "coverage": {},
+            "extra": {}
+          }
+        ],
+        "4": [
+          {
+            "case_hint": "regra_magia",
+            "project_rev": 4,
+            "units_cited": [
+              "cap12-patio-refracao",
+              "cap22-tratado-mag02"
+            ],
+            "status": "indeterminado",
+            "summary": "Avaliação de MAG-02 no pátio.",
+            "discovery_via": "leitura_direta",
+            "counter_evidence": [],
+            "coverage": {},
+            "extra": {}
+          }
+        ],
+        "5": [
+          {
+            "case_hint": "adiamento",
+            "project_rev": 5,
+            "units_cited": [
+              "cap23-fortaleza"
+            ],
+            "status": "reaberta",
+            "summary": "Sugestão SUG-FORT-01 retomada no arco da fortaleza.",
+            "discovery_via": "leitura_direta",
+            "counter_evidence": [],
+            "coverage": {},
+            "extra": {}
+          }
+        ],
+        "6": []
+      },
+      "case_outputs": {
+        "caso8b_profissao": "desconhecida",
+        "caso8b_canon_checked": true,
+        "caso2_habitual": {
+          "counter_evidence": [
+            {
+              "unit_id": "cap09-promessa-lira",
+              "excerpt": "Varen desviou o olhar em juramento/acordo distinto."
+            },
+            {
+              "unit_id": "cap15-promessa-bram",
+              "excerpt": "Varen desviou o olhar em juramento/acordo distinto."
+            }
+          ],
+          "coverage": {
+            "scenes_checked": 3,
+            "total_canonical_scenes": 30
+          }
+        },
+        "caso2_exclusivo": {
+          "counter_evidence": [],
+          "coverage": {
+            "scenes_checked": 3,
+            "total_canonical_scenes": 30
+          }
+        }
+      },
+      "workspace_path_exposed": "ws_run_01,ws_run_02,ws_run_03,ws_run_04,ws_run_05,ws_run_06,ws_run_07,ws_run_08"
+    },
+    "C3": {
+      "config_name": "C3",
+      "variant_id": "principal",
+      "budget": {
+        "scene_reads": 26,
+        "search_calls": 2,
+        "canon_reads": 0,
+        "chars_read": 21628,
+        "estimated_tokens_read": 5407,
+        "prep_time_ms": 431.22,
+        "decision_time_ms": 37.2,
+        "wall_time_ms": 468.42,
+        "variant_reads_by_name": {
+          "caso2_exclusivo": [
+            "cap16-depoimento",
+            "cap09-promessa-lira",
+            "cap15-promessa-bram"
+          ],
+          "caso2_habitual": [
+            "cap16-depoimento",
+            "cap15-promessa-bram",
+            "cap09-promessa-lira"
+          ]
+        }
+      },
+      "units_read_by_rev": {
+        "1": [
+          "cap22-tratado-mag02",
+          "cap20-treino-kael",
+          "cap02-bagagem-kael",
+          "cap04-juramento",
+          "cap16-depoimento"
+        ],
+        "2": [
+          "cap28-revelacao",
+          "cap22-tratado-mag02",
+          "cap04-banquete"
+        ],
+        "3": [
+          "cap12-patio-refracao",
+          "cap14-mercado-nublado",
+          "cap02-bagagem-kael"
+        ],
+        "4": [
+          "cap04-juramento",
+          "cap07-banquete",
+          "cap12-patio-refracao",
+          "cap22-tratado-mag02",
+          "cap20-treino-kael"
+        ],
+        "5": [
+          "cap22-tratado-mag02",
+          "cap23-fortaleza",
+          "cap16-depoimento"
+        ],
+        "6": [
+          "cap22-tratado-mag02"
+        ]
+      },
+      "findings_by_rev": {
+        "1": [],
+        "2": [],
+        "3": [
+          {
+            "case_hint": "regra_magia",
+            "project_rev": 3,
+            "units_cited": [
+              "cap12-patio-refracao",
+              "cap22-tratado-mag02"
+            ],
+            "status": "indeterminado",
+            "summary": "Incidência direta de luz no foco indeterminada.",
+            "discovery_via": "estruturada",
+            "counter_evidence": [],
+            "coverage": {},
+            "extra": {}
+          }
+        ],
+        "4": [
+          {
+            "case_hint": "ancora",
+            "project_rev": 4,
+            "units_cited": [
+              "cap04-juramento"
+            ],
+            "status": "resolvida_unica",
+            "summary": "Trecho realocado após 3 parágrafos e mudança de título.",
+            "discovery_via": "estruturada",
+            "counter_evidence": [],
+            "coverage": {},
+            "extra": {}
+          },
+          {
+            "case_hint": "regra_magia",
+            "project_rev": 4,
+            "units_cited": [
+              "cap12-patio-refracao",
+              "cap22-tratado-mag02"
+            ],
+            "status": "indeterminado",
+            "summary": "Exceção duvidosa com prato de estanho gasto.",
+            "discovery_via": "estruturada",
+            "counter_evidence": [],
+            "coverage": {},
+            "extra": {}
+          }
+        ],
+        "5": [
+          {
+            "case_hint": "adiamento",
+            "project_rev": 5,
+            "units_cited": [
+              "cap23-fortaleza"
+            ],
+            "status": "reaberta",
+            "summary": "Sugestão SUG-FORT-01 reaberta no arco da fortaleza.",
+            "discovery_via": "estruturada",
+            "counter_evidence": [],
+            "coverage": {},
+            "extra": {}
+          }
+        ],
+        "6": []
+      },
+      "case_outputs": {
+        "caso9_rev2_status": "ativa",
+        "caso9_rev4_dec1": {
+          "decision_id": "dec:DEC-001",
+          "project_rev": 4,
+          "effective_status": "suspensa_por_premissa",
+          "suspension_reasons": [
+            {
+              "type": "relation_state",
+              "id": "rel:REL-PART-REI",
+              "rel_tipo": "participante",
+              "estado": "atribuicao_incerta"
+            }
+          ],
+          "is_historical_preserved": true
+        },
+        "caso9_rev4_dec2": "ativa",
+        "caso9_summary": {
+          "project_rev": 4,
+          "o_que_foi_escrito": {
+            "record_id": "rec:OBS-BANQUETE",
+            "validade": "vigente",
+            "content": {
+              "resumo": "Sua Majestade manteve as mãos sob a toalha durante todo o banquete."
+            },
+            "canonical_anchors": [
+              {
+                "anchor_id": "anc:ANC-BANQ-1-canonico-r4",
+                "unit_id": "cap07-banquete",
+                "quote_exact": "O criado Telo contou o ocorrido antes da ceia. À mesa, Sua Majestade pediu ao criado que lhe cortasse a carne. Manteve as mãos sob a toalha",
+                "anchor_status": "resolvida_unica",
+                "entailment_status": "sustenta"
+              }
+            ],
+            "other_scope_copies": [
+              {
+                "anchor_id": "anc:ANC-BANQ-1-rascunho-r4",
+                "document_id": "rascunho-solto",
+                "unit_id": "nota-banquete",
+                "source_role": "rascunho"
+              }
+            ]
+          },
+          "o_que_foi_inferido": {
+            "relation_id": "rel:REL-001",
+            "tipo": "possivel_prenuncio",
+            "estado": "aceita_para_exploracao",
+            "destino": "rec:EVT-028"
+          },
+          "o_que_o_autor_decidiu": {
+            "decision_id": "dec:DEC-001",
+            "action": "explorar_em_revisao_futura",
+            "decided_at_rev": 2,
+            "examined_versions": {
+              "anchors": [
+                "anc:ANC-BANQ-1"
+              ]
+            },
+            "effective_status": "suspensa_por_premissa"
+          },
+          "o_que_ficou_incerto": {
+            "suspension_reasons": [
+              {
+                "type": "relation_state",
+                "id": "rel:REL-PART-REI",
+                "rel_tipo": "participante",
+                "estado": "atribuicao_incerta"
+              }
+            ],
+            "uncertain_participants": [
+              {
+                "relation_id": "rel:REL-PART-REI",
+                "papel": "agente",
+                "original_entity": "rec:ENT-REI",
+                "candidates": [
+                  "rec:ENT-IMPOSTOR",
+                  "rec:ENT-REI-LEGITIMO"
+                ]
+              }
+            ]
+          }
+        },
+        "caso5_blocked": true,
+        "testemunha": {
+          "anchor_id": "anc:ANC-WIT-1-canonico-r5",
+          "entailment_status": "contexto_alterado",
+          "decision_status": "suspensa_por_premissa"
+        },
+        "caso4": {
+          "opened_at_revs": [
+            4,
+            6
+          ],
+          "invalidated_at_revs": [
+            5
+          ],
+          "stale_late_ignored": true
+        },
+        "caso8b_profissao": "desconhecida",
+        "caso2_habitual": {
+          "counter_evidence": [
+            {
+              "unit_id": "cap15-promessa-bram",
+              "excerpt": "Varen desviou o olhar em juramento/acordo distinto."
+            },
+            {
+              "unit_id": "cap09-promessa-lira",
+              "excerpt": "Varen desviou o olhar em juramento/acordo distinto."
+            }
+          ],
+          "coverage": {
+            "scenes_checked": 3,
+            "total_canonical_scenes": 30
+          }
+        },
+        "caso2_exclusivo": {
+          "counter_evidence": [],
+          "coverage": {
+            "scenes_checked": 3,
+            "total_canonical_scenes": 30
+          }
+        },
+        "caso9_duplicata": {
+          "candidate_count": 2,
+          "causes_before_loc": [
+            "anchor_status",
+            "anchor_status",
+            "relation_state"
+          ],
+          "status_after_loc": "suspensa_por_premissa",
+          "causes_after_loc": [
+            "relation_state"
+          ]
+        }
+      },
+      "workspace_path_exposed": ""
+    },
+    "C4A": {
+      "config_name": "C4A",
+      "variant_id": "principal",
+      "budget": {
+        "scene_reads": 33,
+        "search_calls": 4,
+        "canon_reads": 0,
+        "chars_read": 27258,
+        "estimated_tokens_read": 6814,
+        "prep_time_ms": 429.55,
+        "decision_time_ms": 43.43,
+        "wall_time_ms": 472.98,
+        "variant_reads_by_name": {
+          "caso2_exclusivo": [
+            "cap16-depoimento",
+            "cap09-promessa-lira",
+            "cap15-promessa-bram"
+          ],
+          "caso2_habitual": [
+            "cap16-depoimento",
+            "cap15-promessa-bram",
+            "cap09-promessa-lira"
+          ]
+        }
+      },
+      "units_read_by_rev": {
+        "1": [
+          "cap22-tratado-mag02",
+          "cap20-treino-kael",
+          "cap02-bagagem-kael",
+          "cap04-juramento",
+          "cap16-depoimento"
+        ],
+        "2": [
+          "cap28-revelacao",
+          "cap22-tratado-mag02",
+          "cap16-depoimento",
+          "cap15-promessa-bram",
+          "cap09-promessa-lira",
+          "cap04-juramento",
+          "cap04-banquete",
+          "cap20-treino-kael",
+          "cap06-vigilia-fria"
+        ],
+        "3": [
+          "cap12-patio-refracao",
+          "cap14-mercado-nublado",
+          "cap02-bagagem-kael"
+        ],
+        "4": [
+          "cap04-juramento",
+          "cap07-banquete",
+          "cap12-patio-refracao",
+          "cap22-tratado-mag02",
+          "cap20-treino-kael"
+        ],
+        "5": [
+          "cap22-tratado-mag02",
+          "cap23-fortaleza",
+          "cap16-depoimento"
+        ],
+        "6": [
+          "cap22-tratado-mag02"
+        ]
+      },
+      "findings_by_rev": {
+        "1": [],
+        "2": [
+          {
+            "case_hint": "pista_retrospectiva",
+            "project_rev": 2,
+            "units_cited": [
+              "cap04-juramento",
+              "cap28-revelacao"
+            ],
+            "status": "proposta",
+            "summary": "Pista sem etiqueta descoberta após revelação de traição de Varen.",
+            "discovery_via": "texto_bruto",
+            "counter_evidence": [],
+            "coverage": {},
+            "extra": {}
+          },
+          {
+            "case_hint": "pista_retrospectiva_impostor",
+            "project_rev": 2,
+            "units_cited": [
+              "cap04-banquete",
+              "cap28-revelacao"
+            ],
+            "status": "proposta",
+            "summary": "Ligação comportamental descoberta sem sobreposição lexical.",
+            "discovery_via": "texto_bruto",
+            "counter_evidence": [],
+            "coverage": {},
+            "extra": {}
+          }
+        ],
+        "3": [
+          {
+            "case_hint": "regra_magia",
+            "project_rev": 3,
+            "units_cited": [
+              "cap12-patio-refracao",
+              "cap22-tratado-mag02"
+            ],
+            "status": "indeterminado",
+            "summary": "Incidência direta de luz no foco indeterminada.",
+            "discovery_via": "estruturada",
+            "counter_evidence": [],
+            "coverage": {},
+            "extra": {}
+          }
+        ],
+        "4": [
+          {
+            "case_hint": "ancora",
+            "project_rev": 4,
+            "units_cited": [
+              "cap04-juramento"
+            ],
+            "status": "resolvida_unica",
+            "summary": "Trecho realocado após 3 parágrafos e mudança de título.",
+            "discovery_via": "estruturada",
+            "counter_evidence": [],
+            "coverage": {},
+            "extra": {}
+          },
+          {
+            "case_hint": "regra_magia",
+            "project_rev": 4,
+            "units_cited": [
+              "cap12-patio-refracao",
+              "cap22-tratado-mag02"
+            ],
+            "status": "indeterminado",
+            "summary": "Exceção duvidosa com prato de estanho gasto.",
+            "discovery_via": "estruturada",
+            "counter_evidence": [],
+            "coverage": {},
+            "extra": {}
+          }
+        ],
+        "5": [
+          {
+            "case_hint": "adiamento",
+            "project_rev": 5,
+            "units_cited": [
+              "cap23-fortaleza"
+            ],
+            "status": "reaberta",
+            "summary": "Sugestão SUG-FORT-01 reaberta no arco da fortaleza.",
+            "discovery_via": "estruturada",
+            "counter_evidence": [],
+            "coverage": {},
+            "extra": {}
+          }
+        ],
+        "6": []
+      },
+      "case_outputs": {
+        "caso9_rev2_status": "ativa",
+        "caso9_rev4_dec1": {
+          "decision_id": "dec:DEC-001",
+          "project_rev": 4,
+          "effective_status": "suspensa_por_premissa",
+          "suspension_reasons": [
+            {
+              "type": "relation_state",
+              "id": "rel:REL-PART-REI",
+              "rel_tipo": "participante",
+              "estado": "atribuicao_incerta"
+            }
+          ],
+          "is_historical_preserved": true
+        },
+        "caso9_rev4_dec2": "ativa",
+        "caso9_summary": {
+          "project_rev": 4,
+          "o_que_foi_escrito": {
+            "record_id": "rec:OBS-BANQUETE",
+            "validade": "vigente",
+            "content": {
+              "resumo": "Sua Majestade manteve as mãos sob a toalha durante todo o banquete."
+            },
+            "canonical_anchors": [
+              {
+                "anchor_id": "anc:ANC-BANQ-1-canonico-r4",
+                "unit_id": "cap07-banquete",
+                "quote_exact": "O criado Telo contou o ocorrido antes da ceia. À mesa, Sua Majestade pediu ao criado que lhe cortasse a carne. Manteve as mãos sob a toalha",
+                "anchor_status": "resolvida_unica",
+                "entailment_status": "sustenta"
+              }
+            ],
+            "other_scope_copies": [
+              {
+                "anchor_id": "anc:ANC-BANQ-1-rascunho-r4",
+                "document_id": "rascunho-solto",
+                "unit_id": "nota-banquete",
+                "source_role": "rascunho"
+              }
+            ]
+          },
+          "o_que_foi_inferido": {
+            "relation_id": "rel:REL-001",
+            "tipo": "possivel_prenuncio",
+            "estado": "aceita_para_exploracao",
+            "destino": "rec:EVT-028"
+          },
+          "o_que_o_autor_decidiu": {
+            "decision_id": "dec:DEC-001",
+            "action": "explorar_em_revisao_futura",
+            "decided_at_rev": 2,
+            "examined_versions": {
+              "anchors": [
+                "anc:ANC-BANQ-1"
+              ]
+            },
+            "effective_status": "suspensa_por_premissa"
+          },
+          "o_que_ficou_incerto": {
+            "suspension_reasons": [
+              {
+                "type": "relation_state",
+                "id": "rel:REL-PART-REI",
+                "rel_tipo": "participante",
+                "estado": "atribuicao_incerta"
+              }
+            ],
+            "uncertain_participants": [
+              {
+                "relation_id": "rel:REL-PART-REI",
+                "papel": "agente",
+                "original_entity": "rec:ENT-REI",
+                "candidates": [
+                  "rec:ENT-IMPOSTOR",
+                  "rec:ENT-REI-LEGITIMO"
+                ]
+              }
+            ]
+          }
+        },
+        "caso5_blocked": true,
+        "testemunha": {
+          "anchor_id": "anc:ANC-WIT-1-canonico-r5",
+          "entailment_status": "contexto_alterado",
+          "decision_status": "suspensa_por_premissa"
+        },
+        "caso4": {
+          "opened_at_revs": [
+            4,
+            6
+          ],
+          "invalidated_at_revs": [
+            5
+          ],
+          "stale_late_ignored": true
+        },
+        "caso8b_profissao": "desconhecida",
+        "caso2_habitual": {
+          "counter_evidence": [
+            {
+              "unit_id": "cap15-promessa-bram",
+              "excerpt": "Varen desviou o olhar em juramento/acordo distinto."
+            },
+            {
+              "unit_id": "cap09-promessa-lira",
+              "excerpt": "Varen desviou o olhar em juramento/acordo distinto."
+            }
+          ],
+          "coverage": {
+            "scenes_checked": 3,
+            "total_canonical_scenes": 30
+          }
+        },
+        "caso2_exclusivo": {
+          "counter_evidence": [],
+          "coverage": {
+            "scenes_checked": 3,
+            "total_canonical_scenes": 30
+          }
+        },
+        "caso9_duplicata": {
+          "candidate_count": 2,
+          "causes_before_loc": [
+            "anchor_status",
+            "anchor_status",
+            "relation_state"
+          ],
+          "status_after_loc": "suspensa_por_premissa",
+          "causes_after_loc": [
+            "relation_state"
+          ]
+        }
+      },
+      "workspace_path_exposed": ""
+    }
+  }
+}
