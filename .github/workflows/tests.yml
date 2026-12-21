@@ -1,4 +1,4 @@
-name: Test Suite (73 Tests)
+name: Test Suite (117 Tests)
 
 on:
   push:
@@ -45,6 +45,9 @@ jobs:
 
       - name: Run Cycle 3 independent audit (16)
         run: python -B -X utf8 gpt/checar_ciclo3.py
+
+      - name: Run optional dossier builder tests (44)
+        run: python -B -X utf8 -m unittest discover -s tools/dossier/tests -v
 
       - name: Verify working tree stays clean
         run: |
