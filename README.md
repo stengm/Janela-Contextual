@@ -1,6 +1,6 @@
 # Janela Contextual
 
-[Português (Brasil)](README.pt-BR.md) · [Technical note on a 223,657-word manuscript](docs/Exploratory-Study-224k.md)
+[Technical note on a 223,657-word manuscript](docs/Exploratory-Study-224k.md)
 
 > Versioned external memory for AI agents working on long-term projects that change over time
 
@@ -105,7 +105,6 @@ python -B -X utf8 -c "import sys; sys.path.insert(0, 'ciclo3'); from pathlib imp
 ```text
 .
 ├── docs/
-│   ├── Estudo-Exploratorio-224k.md
 │   ├── Exploratory-Study-224k.md
 │   ├── Formal-Proposal-Janela-Contextual-v4-EN.md
 │   ├── Formal-Proposal-Janela-Contextual-v4-EN.pdf
@@ -118,14 +117,13 @@ python -B -X utf8 -c "import sys; sys.path.insert(0, 'ciclo3'); from pathlib imp
 ├── gpt/                    # Independent verification audit scripts (checar_ciclo1..3.py)
 ├── .github/workflows/      # CI running all 73 tests across Python 3.11–3.13
 ├── README.md
-├── README.pt-BR.md
 ├── CHANGELOG.md
 ├── CITATION.cff
 ├── CONTRIBUTING.md
 └── LICENSE                 # Apache-2.0
 ```
 
-**Language note:** The README and exploratory note are available in English and Brazilian Portuguese. The proposal, specification and storage contracts are in English. Internal module paths (`ciclo1/`, `ciclo2/`, `ciclo3/`, `gpt/checar_ciclo*.py`), code docstrings, enum literals, and the synthetic narrative corpus (*As Cinzas de Valdris*) retain their original Portuguese identifiers and text so that all Section 15 verification commands and SHA-256 snapshot checks reproduce verbatim.
+**Language note:** The README, exploratory note, proposal, specification and storage contracts are in English. Internal module paths (`ciclo1/`, `ciclo2/`, `ciclo3/`, `gpt/checar_ciclo*.py`), code docstrings, enum literals, and the synthetic narrative corpus (*As Cinzas de Valdris*) retain their original Portuguese identifiers and text so that all Section 15 verification commands and SHA-256 snapshot checks reproduce verbatim.
 
 ---
 

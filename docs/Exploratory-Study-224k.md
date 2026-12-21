@@ -1,6 +1,6 @@
 # Evidence lost between retrieval and delivery
 
-[Português (Brasil)](Estudo-Exploratorio-224k.md) · [Project overview](../README.md)
+[Project overview](../README.md)
 
 Technical note accompanying [v4.0.0](https://github.com/stengm/Janela-Contextual/releases/tag/v4.0.0) · Rafael Gomes · December 20, 2026
 
