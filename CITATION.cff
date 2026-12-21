@@ -1,8 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software or technical proposal, please cite it using these metadata."
 title: "Janela Contextual: Versioned Memory for AI Agents Working on Long-Term Projects"
-version: "4.0.0"
-date-released: "2026-12-17"
+version: "4.2.0"
+date-released: 2026-12-21
+repository-code: "https://github.com/stengm/Janela-Contextual"
 license: Apache-2.0
 authors:
   - family-names: Gomes
@@ -20,5 +21,5 @@ abstract: >-
   with a structured history linking every decision to its supporting evidence,
   premises, and validity conditions. The repository provides a six-table SQLite
   plus FTS5 reference prototype, a six-revision deterministic narrative benchmark
-  with 73 automated tests, and a two-phase evaluation protocol for language model
+  with 73 core tests, an optional dossier builder with 44 tests, and a two-phase evaluation protocol for language model
   studies.

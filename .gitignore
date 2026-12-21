@@ -15,7 +15,9 @@ env/
 .mypy_cache/
 .ruff_cache/
 
-# SQLite temporary files
+# SQLite databases and temporary files
+*.sqlite
+*.db
 *.sqlite-journal
 *.sqlite-wal
 *.sqlite-shm
@@ -34,3 +36,6 @@ desktop.ini
 /pilot_out/
 eval_privado/
 holdout_variants.json
+teste_manuscrito/
+notas tecnicas/
+notas_testes/

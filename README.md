@@ -4,9 +4,15 @@
 
 > Versioned external memory for AI agents working on long-term projects that change over time
 
-**Version 4.0** · **Python 3.11+ (Standard Library Only: SQLite + FTS5)** · **73/73 Automated Tests** · **Apache-2.0 License**
+**Version 4.2.0** · **Python 3.11+ (Standard Library Only: SQLite + FTS5)** · **117/117 Automated Tests** · **Apache-2.0 License**
 
 ---
+
+## New in 4.2.0
+
+The [optional dossier builder](tools/dossier/README.md) lets agents request specific paragraphs, continue a passage and skip text already delivered in the same session. The report distinguishes evidence visible in the current response from evidence reconstructed across rounds.
+
+In a private replay of 12 searches, the default settings reduced the size of the three Markdown dossiers by **29.36%** compared with the internal 4.1 baseline. Shorter excerpts omitted some useful context. The [replay results](CHANGELOG.md) describe this trade-off. The experiment did not measure cost savings or equivalent answer quality.
 
 ## Overview
 
@@ -20,11 +26,12 @@ An AI assistant can retrieve the right instruction and apply it at the wrong tim
 
 | Document | Purpose | Length / Audience |
 |---|---|---|
-| [Formal Proposal (Markdown)](docs/Formal-Proposal-Janela-Contextual-v4-EN.md) · [PDF](docs/Formal-Proposal-Janela-Contextual-v4-EN.pdf) | Concise executive pitch, architecture summary, and proposed LLM evaluation study | 3 pages · Research & engineering leadership |
-| [Full Technical Specification](docs/Janela-Contextual-v4-EN.md) | Complete architecture, data model, governance rules, pilot results, and Section 13.5 experimental protocol | Full spec · Applied research & systems engineers |
-| [Exploratory study on 223,657 words](docs/Exploratory-Study-224k.md) | SQLite/FTS5 timings and evidence preserved in excerpts sent to GPT | Technical note · Engineering & evaluation |
+| [Formal Proposal (Markdown)](docs/Formal-Proposal-Janela-Contextual-v4.2-EN.md) | Concise executive pitch, architecture summary, 224k study summary, and proposed LLM evaluation study | ~3 pages · Research & engineering leadership |
+| [Full Technical Specification](docs/Janela-Contextual-v4.2-EN.md) | Complete architecture, Section 5.4 evidence integrity, governance rules, pilot results, and Section 13.5 protocol | Full spec · Applied research & systems engineers |
+| [Exploratory study on 223,657 words](docs/Exploratory-Study-224k.md) | SQLite/FTS5 timings, BM25 divergence (`5/9`), evidence integrity findings, and `v4.1` validation | Technical note · Engineering & evaluation |
+| [Optional Dossier Builder](tools/dossier/README.md) | Directed interval reads, session deduplication, FTS5 verification, budgets, and access-control parity | Module docs · Developers |
 | [Storage & API Contracts](ciclo1/contracts.md) | Six-table SQLite schema contract, typed IDs, and `MemoryStore` invariants | Technical reference |
-| [Changelog](CHANGELOG.md) | Release notes for Version 4.0.0 | Release tracking |
+| [Changelog](CHANGELOG.md) | Release notes for 4.2.0 and 4.0.0, including the internal 4.1 milestone | Release tracking |
 
 ---
 
@@ -52,7 +59,7 @@ The [pilot scoring key](eval_pilot/README.md) is public so reviewers can reprodu
 
 In a [separate study of an unpublished novel](docs/Exploratory-Study-224k.md), the author sent GPT three locally prepared dossiers drawn from a collection of 251 scenes. Together they totaled an estimated 18,573 tokens, **5.86% of the canonical text by estimated token count**. The study did not measure net token or cost savings.
 
-A search found eight scenes containing a name, but only five excerpts preserved it. After changes to the builder, a check of the third dossier verified matches in **27 of 29 selected query–scene pairs** and **two of five additional cross-references**. These counts measure lexical visibility. Answer quality still requires controlled evaluation.
+A search found eight scenes containing a name, but only five excerpts preserved it. After changes to the builder, a check of the third dossier verified matches in **27 of 29 selected query–scene pairs** and **two of five additional cross-references**. These counts measure lexical visibility. In **v4.1**, the optional [`tools/dossier/`](tools/dossier/README.md) module addresses those defects in a local replay. It preserved 28 of 29 matches requested across the original pairs. One selected source lacked the term. Five additional queries returned 19 visible matches in 21 pairs, with two title-only hits. Answer quality still requires controlled evaluation.
 
 ### Proposed Next Study (Section 13.5)
 
@@ -68,7 +75,7 @@ The formal evaluation protocol pairs **C4A** (structured versioned memory) again
 
 No external packages or API keys are required. Only Python 3.11+ with built-in SQLite FTS5 support is needed (verified locally on **Python 3.13.17** and **SQLite 3.54.1**).
 
-Run all six verification suites (**73 tests total**) from the repository root:
+Run all seven verification suites (**117 tests total**) from the repository root:
 
 ```bash
 python -B -X utf8 -m unittest discover -s ciclo1 -v
@@ -77,11 +84,12 @@ python -B -X utf8 -m unittest discover -s ciclo2 -v
 python -B -X utf8 gpt/checar_ciclo2.py
 python -B -X utf8 -m unittest discover -s ciclo3 -v
 python -B -X utf8 gpt/checar_ciclo3.py
+python -B -X utf8 -m unittest discover -s tools/dossier/tests -v
 ```
 
 On Windows PowerShell, if your default `python` points to a Store alias, invoke your Python interpreter explicitly (e.g., `& "C:\path\to\python.exe" -B -X utf8 ...`).
 
-### Expected Suite Counts (73/73)
+### Expected Suite Counts (117/117)
 
 | Suite | Tests | Scope |
 |---|---:|---|
@@ -91,6 +99,7 @@ On Windows PowerShell, if your default `python` points to a Store alias, invoke 
 | `gpt/checar_ciclo2.py` | 14 | Independent Cycle 2 SHA-256 snapshot verification, variant isolation, manifest neutrality |
 | `ciclo3/test_harness.py` | 8 | Budget caps, neutral agent roots, variant isolation in `BudgetTracker`, benchmark reproducibility |
 | `gpt/checar_ciclo3.py` | 16 | Independent Cycle 3 audit (counterfactual premise edits, premature finding rejection, `C2B` search parity control) |
+| `tools/dossier/tests/test_dossier.py` | 44 | Directed spans, strict `source_version_id`, two-phase session dedup, round vs. session/reconstructed visibility, per-request budget status, closure anchoring, wide multi-paragraph windows, `NOT` invariant, FTS5 verification, access/revision guards |
 
 To run the benchmark comparator without overwriting the committed `ciclo3/resultados_piloto.json` and `ciclo3/relatorio_piloto.md`, call `run_pilot_benchmark` in [run_benchmark.py](ciclo3/run_benchmark.py) with a separate output directory (`pilot_out/` below):
 
@@ -106,16 +115,17 @@ python -B -X utf8 -c "import sys; sys.path.insert(0, 'ciclo3'); from pathlib imp
 .
 ├── docs/
 │   ├── Exploratory-Study-224k.md
-│   ├── Formal-Proposal-Janela-Contextual-v4-EN.md
-│   ├── Formal-Proposal-Janela-Contextual-v4-EN.pdf
-│   └── Janela-Contextual-v4-EN.md
+│   ├── Formal-Proposal-Janela-Contextual-v4.2-EN.md
+│   └── Janela-Contextual-v4.2-EN.md
 ├── ciclo1/                 # 6-table SQLite + FTS5 engine, contracts, and unit tests
 ├── ciclo2/                 # Deterministic synthetic corpus generator and revision loader
 ├── ciclo3/                 # Comparative offline harness (C2B vs. C3 vs. C4A), evaluator, and pilot outputs
 ├── corpus_snapshots/       # Generated 6-revision snapshots + 3 controlled variants (As Cinzas de Valdris)
 ├── eval_pilot/             # Public scoring key and revision metadata for the published pilot
 ├── gpt/                    # Independent verification audit scripts (checar_ciclo1..3.py)
-├── .github/workflows/      # CI running all 73 tests across Python 3.11–3.13
+├── tools/
+│   └── dossier/            # Optional v4.2 context assembly, directed spans & session dedup (44 tests)
+├── .github/workflows/      # CI running all 117 tests across Python 3.11–3.13
 ├── README.md
 ├── CHANGELOG.md
 ├── CITATION.cff

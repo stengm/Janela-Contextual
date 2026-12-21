@@ -4,7 +4,7 @@ Thank you for reviewing or contributing to **Janela Contextual**.
 
 ## Areas Where Feedback Is Especially Valuable
 
-1. **Experimental Protocol Review ([Section 13.5](docs/Janela-Contextual-v4-EN.md#135-next-study-with-language-models-and-human-review)):** Critiques of the `C2C` (Markdown decision log) vs. `C4A` (structured versioned memory) comparison, the `C1` tokenizer-gated baseline, sample-size targets, and the Stale Decision Rate rubric.
+1. **Experimental Protocol Review ([Section 13.5](docs/Janela-Contextual-v4.2-EN.md#135-next-study-with-language-models-and-human-review)):** Critiques of the `C2C` (Markdown decision log) vs. `C4A` (structured versioned memory) comparison, the `C1` tokenizer-gated baseline, sample-size targets, and the Stale Decision Rate rubric.
 2. **Real LLM Backend Implementation:** Implementing the `ReasoningBackend` interface in [ciclo3/configs.py](ciclo3/configs.py) against live language model providers while respecting budget caps and `eval_pilot/` isolation.
 3. **Second-Domain Adapters:** Testing the six-table core against software engineering or legal/compliance revision scenarios (Section 11).
 
@@ -19,7 +19,7 @@ Before opening a pull request, please preserve these core design constraints:
 
 ## Verification Before Submitting
 
-Run all six verification suites (**73/73 tests**) and ensure none fail or modify tracked corpus files:
+Run all seven verification suites (**117/117 tests**) and ensure none fail or modify tracked corpus files:
 
 ```bash
 python -B -X utf8 -m unittest discover -s ciclo1 -v
@@ -28,4 +28,5 @@ python -B -X utf8 -m unittest discover -s ciclo2 -v
 python -B -X utf8 gpt/checar_ciclo2.py
 python -B -X utf8 -m unittest discover -s ciclo3 -v
 python -B -X utf8 gpt/checar_ciclo3.py
+python -B -X utf8 -m unittest discover -s tools/dossier/tests -v
 ```
