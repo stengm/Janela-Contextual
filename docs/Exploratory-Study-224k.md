@@ -38,16 +38,29 @@ A separate local check compared the final round 3 excerpts with their source sce
 
 The 29 pairs cover 23 scenes because a scene can serve several queries. The five cross-references were checked separately. One of the two failed pairs lost a real match during excerpting. The builder accepted a substring inside a longer word. For the other pair, the required term was absent even from the full scene selected by ID. A wider excerpt could only fix the first case.
 
-## Proposed checks for a future dossier builder
+## Design requirements for the dossier builder
 
 1. **Trace each selection.** Retain the query, authorized source version, scene ID and matching spans. Apply revision, role and permission checks to direct reads as well as search.
 2. **Preserve distinct passages.** Merge overlapping or adjacent ranges within the same source version. Keep distant passages separate and mark gaps. Check dates after introductory epigraphs and flag incomplete dialogue.
 3. **Verify the final text.** After applying the size limit, check the actual body of each excerpt, including cross-references. Preserve word boundaries, phrases, prefixes and `NEAR` distances. If a match is missing, expand the excerpt, repeat the search or report the omission.
 4. **Report separate measures.** For each query, count included scenes out of matching scenes and visible matches out of selected query–scene pairs. Mark zero denominators as inapplicable. Assess whether the text supports a conclusion separately. Lexical visibility alone cannot establish semantic accuracy.
 
+## Local replay with the 4.1 candidate
+
+The [optional builder](../tools/dossier/README.md) was tested on a read-only copy of the same private database. The replay kept the original 29 query–scene pairs, including four manually selected pairs left out of an earlier 25-pair check. Queries and pair identities were held fixed for those pairs. Window sizes and the scope of additional cross-references could differ. We rechecked each continuous excerpt in the rendered Markdown with FTS5, excluding metadata.
+
+| Check | Unique units | Visible / selected pairs | Missing in body | Lost in excerpt | Excerpt tokens¹ | Full Markdown tokens¹ |
+|---|---:|---:|---:|---:|---:|---:|
+| Round 3 replay | 23 | 28/29 | 1 | 0 | 5,398 | 7,677 |
+| Five additional queries | 20 | 19/21 | 2 | 0 | 3,852 | 5,599 |
+
+¹ Estimated as characters divided by four, rounded down. The full Markdown includes the tables and metadata from the default renderer. Extra instructions change the total. Neither run dropped a selected unit for budget reasons.
+
+The replay recovered the match previously lost to a substring error. One manually selected scene lacked the term in its source. Two additional results matched only in their titles. The builder now distinguishes cross-references with a body match from scenes merely present elsewhere. These checks cover excerpt integrity on a familiar corpus. They provide no estimate of generalization or model answer quality.
+
 ## Local engine measurements
 
-[Section 12](Janela-Contextual-v4-EN.md#12-reference-implementation-and-governance) identifies the cost of rebuilding the search index as an open question. The parser split 157 chapter-level units at 94 internal boundaries into **251 canonical scenes**. The database also contained seven canonical epigraphs and two noncanonical units. Only the 251 scenes contribute to the word and character counts above.
+[Section 12](Janela-Contextual-v4.2-EN.md#12-reference-implementation-and-governance) identifies the cost of rebuilding the search index as an open question. The parser split 157 chapter-level units at 94 internal boundaries into **251 canonical scenes**. The database also contained seven canonical epigraphs and two noncanonical units. Only the 251 scenes contribute to the word and character counts above.
 
 | Operation | Observation |
 |---|---:|
@@ -64,6 +77,6 @@ A separate replay returned the same result sets and the same first five results 
 
 ## Limits and next experiment
 
-This single case had no predefined answer key, matched baseline or independent assessment of narrative completeness. The next step is to repeat the failed cases after repairs, then test unseen queries. The [controlled study in Section 13.5](Janela-Contextual-v4-EN.md#135-next-study-with-language-models-and-human-review) would compare structured memory with a Markdown decision log on identical tasks, adding full context when it fits. That study is still pending.
+This single case had no predefined answer key, matched baseline or independent assessment of narrative completeness. A future test should reserve new cases before development begins. The [controlled study in Section 13.5](Janela-Contextual-v4.2-EN.md#135-next-study-with-language-models-and-human-review) would compare structured memory with a Markdown decision log on identical tasks, adding full context when it fits. That study is still pending.
 
 Rafael Gomes conducted the study. AI tools from OpenAI and Google assisted with scripting, checks and documentation review.
